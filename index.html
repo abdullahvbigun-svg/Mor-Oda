@@ -115,7 +115,10 @@
     padding-bottom:84px;
   }
   @media (min-width:1080px){
-    .platforms{grid-template-columns:repeat(4,1fr)}
+    .platforms{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (min-width:1420px){
+    .platforms{grid-template-columns:repeat(5,1fr)}
   }
   .card{
     position:relative;
@@ -257,6 +260,17 @@
       <p class="meta" data-i18n="androidMeta">Version v1.2.4 • Android 8.0 and above</p>
     </article>
 
+    <!-- Linux -->
+    <article class="card">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.1c2.9 0 5.1 2.5 5.1 5.5 0 .9-.2 1.8-.6 2.5 1 1 1.7 2.4 1.7 4.2 0 3.5-2.8 6-6.2 6s-6.2-2.5-6.2-6c0-1.8.7-3.2 1.7-4.2-.4-.7-.6-1.6-.6-2.5 0-3 2.2-5.5 5.1-5.5Z"/><ellipse cx="12" cy="14.6" rx="2.7" ry="3.6" fill="#17171d" opacity=".38"/><ellipse cx="10.1" cy="7.4" rx="1" ry="1.3" fill="#17171d"/><ellipse cx="13.9" cy="7.4" rx="1" ry="1.3" fill="#17171d"/><path d="M11.1 9.1h1.8l-.9 1.5z" fill="#17171d"/></svg>
+      </div>
+      <h2>Linux</h2>
+      <!-- Download link: replace href="#linux-download" with the direct Linux .AppImage URL -->
+      <a class="btn" href="#linux-download" data-i18n="linuxBtn">Download for Linux (.AppImage / .deb)</a>
+      <p class="meta" data-i18n="linuxMeta">Version v1.2.4 • Ubuntu, Debian, Arch &amp; Fedora (x64)</p>
+    </article>
+
     <!-- iOS -->
     <article class="card soon">
       <span class="soon-badge" data-i18n="iosBadge">Coming Soon</span>
@@ -290,6 +304,8 @@
       macosMeta: "Version v1.2.4 • Apple Silicon & Intel",
       androidBtn: "Download for Android (.apk)",
       androidMeta: "Version v1.2.4 • Android 8.0 and above",
+      linuxBtn: "Download for Linux (.AppImage / .deb)",
+      linuxMeta: "Version v1.2.4 • Ubuntu, Debian, Arch & Fedora (x64)",
       iosBadge: "Coming Soon",
       iosText: "In development for iPhone & iPad",
       iosBtn: "Coming Soon",
@@ -307,6 +323,8 @@
       macosMeta: "Sürüm v1.2.4 • Apple Silicon & Intel Uyumlu",
       androidBtn: "Android İçin İndir (.apk)",
       androidMeta: "Sürüm v1.2.4 • Android 8.0 ve Üzeri",
+      linuxBtn: "Linux İçin İndir (.AppImage / .deb)",
+      linuxMeta: "Sürüm v1.2.4 • Ubuntu, Debian, Arch ve Fedora (x64)",
       iosBadge: "Çok Yakında",
       iosText: "iPhone & iPad İçin Hazırlanıyor",
       iosBtn: "Çok Yakında",
@@ -324,6 +342,8 @@
       macosMeta: "Version v1.2.4 • Apple Silicon & Intel",
       androidBtn: "Für Android herunterladen (.apk)",
       androidMeta: "Version v1.2.4 • Android 8.0 und höher",
+      linuxBtn: "Für Linux herunterladen (.AppImage / .deb)",
+      linuxMeta: "Version v1.2.4 • Ubuntu, Debian, Arch & Fedora (x64)",
       iosBadge: "Demnächst",
       iosText: "In Entwicklung für iPhone & iPad",
       iosBtn: "Demnächst",
@@ -373,7 +393,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
   }
-  var soonLinks = document.querySelectorAll('a[href="#macos-download"], a[href="#android-download"]');
+  var soonLinks = document.querySelectorAll('a[href="#macos-download"], a[href="#android-download"], a[href="#linux-download"]');
   for (var i = 0; i < soonLinks.length; i++) {
     soonLinks[i].addEventListener("click", function (event) {
       event.preventDefault();
