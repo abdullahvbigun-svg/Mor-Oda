@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mor Oda — Official Download Center</title>
+<style>
+  :root{
+    --bg:#09090b;
+    --panel:#121216;
+    --panel-2:#17171d;
+    --line:rgba(147,51,234,.28);
+    --line-soft:rgba(255,255,255,.08);
+    --purple:#9333ea;
+    --purple-dark:#7e22ce;
+    --purple-light:#c084fc;
+    --text:#fafafa;
+    --muted:#a1a1aa;
+    --faint:#71717a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(700px 380px at 50% -80px, rgba(147,51,234,.34), transparent 70%),
+      radial-gradient(560px 320px at 12% 108%, rgba(126,34,206,.20), transparent 70%),
+      radial-gradient(560px 320px at 88% 108%, rgba(147,51,234,.16), transparent 70%),
+      var(--bg);
+  }
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 55% at 50% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%, #000 30%, transparent 75%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    max-width:1180px;margin:0 auto;padding:20px 22px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{font-size:24px;font-weight:800;letter-spacing:.02em;color:#fff;text-decoration:none}
+  .brand span{color:var(--purple-light);font-style:italic}
+  .lang-switch{
+    display:flex;align-items:center;gap:2px;
+    background:rgba(18,18,22,.85);border:1px solid var(--line);border-radius:999px;
+    padding:4px;box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 8px 24px rgba(147,51,234,.18);
+  }
+  .lang-switch button{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    font:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;
+    padding:7px 16px;border-radius:999px;cursor:pointer;
+    transition:background .2s ease,color .2s ease;
+  }
+  .lang-switch button:hover{color:#fff}
+  .lang-switch button.active{
+    background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+    color:#fff;box-shadow:0 4px 16px rgba(147,51,234,.45);
+  }
+  .lang-switch button:focus-visible{outline:2px solid var(--purple-light);outline-offset:2px}
+  .lang-switch .sep{color:var(--faint);font-size:12px;user-select:none}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:76px 20px 54px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(147,51,234,.12);border:1px solid var(--line);
+    color:var(--purple-light);font-size:12.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;
+    box-shadow:inset 0 0 18px rgba(147,51,234,.12);
+  }
+  .hero-badge .dot{
+    width:8px;height:8px;border-radius:50%;background:#c084fc;flex:none;
+    box-shadow:0 0 0 0 rgba(192,132,252,.55);
+    animation:pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(192,132,252,.55)}
+    70%{box-shadow:0 0 0 9px rgba(192,132,252,0)}
+    100%{box-shadow:0 0 0 0 rgba(192,132,252,0)}
+  }
+  .hero h1{
+    margin:26px 0 14px;
+    font-size:clamp(56px,10vw,104px);
+    line-height:1.02;font-weight:900;letter-spacing:.05em;
+    background:linear-gradient(100deg,#ffffff 10%,#e9d5ff 45%,var(--purple) 90%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    text-shadow:0 0 44px rgba(147,51,234,.0);
+  }
+  .hero .subtitle{
+    margin:0 auto;max-width:640px;
+    font-size:clamp(17px,2.4vw,22px);line-height:1.5;color:var(--muted);font-weight:500;
+  }
+
+  /* ---------- Platform cards ---------- */
+  .platforms{
+    display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fit,minmax(242px,1fr));
+    padding-bottom:84px;
+  }
+  @media (min-width:1080px){
+    .platforms{grid-template-columns:repeat(4,1fr)}
+  }
+  .card{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    background:linear-gradient(165deg,var(--panel-2) 0%,var(--panel) 55%,#0d0d10 100%);
+    border:1px solid var(--line-soft);border-top:3px solid var(--purple);
+    border-radius:20px;padding:34px 24px 28px;min-height:296px;
+    box-shadow:0 16px 40px rgba(0,0,0,.45);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:var(--line);border-top-color:var(--purple-light);
+    box-shadow:0 24px 54px rgba(0,0,0,.5),0 0 34px rgba(147,51,234,.28);
+  }
+  .card .icon-wrap{
+    width:70px;height:70px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 32% 28%, rgba(192,132,252,.34), rgba(126,34,206,.14) 68%);
+    border:1px solid var(--line);
+    box-shadow:inset 0 0 18px rgba(147,51,234,.22),0 8px 22px rgba(147,51,234,.20);
+    color:#e9d5ff;margin-bottom:20px;
+  }
+  .icon-wrap svg{width:32px;height:32px}
+  .card h2{margin:0 0 8px;font-size:21px;font-weight:800;letter-spacing:.02em;color:#fff}
+  .card .meta{margin:14px 0 0;font-size:12.5px;color:var(--faint);letter-spacing:.02em}
+  .card .btn{margin-top:auto}
+  .btn{
+    display:inline-block;width:100%;
+    padding:13px 18px;border-radius:12px;border:0;
+    background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+    color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;text-align:center;
+    box-shadow:0 10px 26px rgba(147,51,234,.38), inset 0 1px 0 rgba(255,255,255,.22);
+    transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+  }
+  a.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 14px 32px rgba(147,51,234,.5), inset 0 1px 0 rgba(255,255,255,.22)}
+  a.btn:focus-visible{outline:2px solid var(--purple-light);outline-offset:3px}
+  .btn.disabled{
+    background:#1b1b21;color:#8e8e9b;border:1px solid var(--line-soft);
+    box-shadow:none;cursor:not-allowed;font-family:inherit;
+  }
+  .soon-badge{
+    position:absolute;top:16px;right:16px;
+    padding:5px 12px;border-radius:999px;
+    background:rgba(147,51,234,.16);border:1px solid var(--line);
+    color:var(--purple-light);font-size:10.5px;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;
+  }
+  .card.soon{border-top-color:rgba(147,51,234,.45);border-style:solid}
+  .card.soon:hover{transform:none;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .card .soon-text{margin:0 0 20px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line-soft);
+    background:rgba(9,9,11,.72);
+    padding:34px 22px 40px;text-align:center;
+  }
+  footer .security{
+    margin:0 auto 14px;max-width:780px;
+    font-size:14px;line-height:1.65;color:var(--muted);
+  }
+  footer .rights{
+    margin:0;font-size:13px;letter-spacing:.03em;color:var(--faint);
+  }
+  footer .rights strong{color:var(--purple-light);font-weight:700}
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-badge .dot{animation:none}
+    .card,a.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">mor<span>oda</span></a>
+  <div class="lang-switch" role="group" aria-label="Language / Dil">
+    <button type="button" id="langEn" class="active" aria-pressed="true">EN</button>
+    <span class="sep" aria-hidden="true">|</span>
+    <button type="button" id="langTr" aria-pressed="false">TR</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="heroBadge">Official &amp; Verified Download Center</span></div>
+    <h1>MOR ODA</h1>
+    <p class="subtitle" data-i18n="heroSubtitle">Your Hub for Streaming, News &amp; Workspace</p>
+  </section>
+
+  <section class="platforms wrap" aria-label="Downloads">
+
+    <!-- Windows -->
+    <article class="card">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.2 10.6 4.15v7.35H3zM12.6 3.8 21 2.6v8.9h-8.4zM3 12.5h7.6v7.35L3 18.8zM12.6 12.5H21v8.9l-8.4-1.2z"/></svg>
+      </div>
+      <h2>Windows</h2>
+      <!-- Download link: replace href="#windows-download" with the direct Windows .exe URL -->
+      <a class="btn" href="#windows-download" data-i18n="windowsBtn">Download for Windows (.exe)</a>
+      <p class="meta" data-i18n="windowsMeta">Version v1.2.4 • Windows 10/11 (64-bit)</p>
+    </article>
+
+    <!-- macOS -->
+    <article class="card">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M2.5 20.5h19M12 16.5v4"/></svg>
+      </div>
+      <h2>macOS</h2>
+      <!-- Download link: replace href="#macos-download" with the direct macOS .dmg URL -->
+      <a class="btn" href="#macos-download" data-i18n="macosBtn">Download for macOS (.dmg)</a>
+      <p class="meta" data-i18n="macosMeta">Version v1.2.4 • Apple Silicon &amp; Intel</p>
+    </article>
+
+    <!-- Android -->
+    <article class="card">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.6 6.4 4.9 3.7l1.3-1.3 2.6 2.6A7.2 7.2 0 0 1 12 4.3c1.2 0 2.3.25 3.2.7l2.6-2.6 1.3 1.3-2.7 2.7c.9.9 1.6 2.2 1.6 3.6v1H6v-1c0-1.4.7-2.7 1.6-3.6Z"/><rect x="6" y="12.3" width="12" height="7.2" rx="1.7"/><rect x="3.1" y="12.3" width="2" height="4.6" rx="1"/><rect x="18.9" y="12.3" width="2" height="4.6" rx="1"/><circle cx="9.4" cy="8.2" r="1.15" fill="#17171d"/><circle cx="14.6" cy="8.2" r="1.15" fill="#17171d"/></svg>
+      </div>
+      <h2>Android</h2>
+      <!-- Download link: replace href="#android-download" with the direct Android .apk URL -->
+      <a class="btn" href="#android-download" data-i18n="androidBtn">Download for Android (.apk)</a>
+      <p class="meta" data-i18n="androidMeta">Version v1.2.4 • Android 8.0 and above</p>
+    </article>
+
+    <!-- iOS -->
+    <article class="card soon">
+      <span class="soon-badge" data-i18n="iosBadge">Coming Soon</span>
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.8 5.2h2.4"/></svg>
+      </div>
+      <h2>iOS</h2>
+      <p class="soon-text" data-i18n="iosText">In development for iPhone &amp; iPad</p>
+      <button type="button" class="btn disabled" disabled data-i18n="iosBtn">Coming Soon</button>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  <p class="security" data-i18n="security">Security Notice: Please download Mor Oda exclusively from this official page. We are not responsible for files obtained from third-party sources.</p>
+  <p class="rights" data-i18n="rights">All Rights Reserved © 2026 Abdullah Bigün • Mor Oda Group</p>
+</footer>
+
+<script>
+  var dict = {
+    en: {
+      title: "Mor Oda — Official Download Center",
+      heroBadge: "Official & Verified Download Center",
+      heroSubtitle: "Your Hub for Streaming, News & Workspace",
+      windowsBtn: "Download for Windows (.exe)",
+      windowsMeta: "Version v1.2.4 • Windows 10/11 (64-bit)",
+      macosBtn: "Download for macOS (.dmg)",
+      macosMeta: "Version v1.2.4 • Apple Silicon & Intel",
+      androidBtn: "Download for Android (.apk)",
+      androidMeta: "Version v1.2.4 • Android 8.0 and above",
+      iosBadge: "Coming Soon",
+      iosText: "In development for iPhone & iPad",
+      iosBtn: "Coming Soon",
+      security: "Security Notice: Please download Mor Oda exclusively from this official page. We are not responsible for files obtained from third-party sources.",
+      rights: "All Rights Reserved © 2026 Abdullah Bigün • Mor Oda Group"
+    },
+    tr: {
+      title: "Mor Oda — Resmi İndirme Merkezi",
+      heroBadge: "Resmi ve Doğrulanmış İndirme Merkezi",
+      heroSubtitle: "Yayın, Haber ve Çalışma Alanın",
+      windowsBtn: "Windows İçin İndir (.exe)",
+      windowsMeta: "Sürüm v1.2.4 • Windows 10/11 (64-bit)",
+      macosBtn: "macOS İçin İndir (.dmg)",
+      macosMeta: "Sürüm v1.2.4 • Apple Silicon & Intel Uyumlu",
+      androidBtn: "Android İçin İndir (.apk)",
+      androidMeta: "Sürüm v1.2.4 • Android 8.0 ve Üzeri",
+      iosBadge: "Çok Yakında",
+      iosText: "iPhone & iPad İçin Hazırlanıyor",
+      iosBtn: "Çok Yakında",
+      security: "Güvenlik Uyarısı: Mor Oda uygulamasını yalnızca bu resmi sayfadan indiriniz. Üçüncü parti kaynaklardan indirilen dosyalardan kurumumuz sorumlu değildir.",
+      rights: "Tüm Hakları Saklıdır © 2026 Abdullah Bigün • Mor Oda Group"
+    }
+  };
+
+  function setLang(lang) {
+    var d = dict[lang] || dict.en;
+    document.documentElement.lang = lang;
+    document.title = d.title;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (d[key]) nodes[i].textContent = d[key];
+    }
+    var btnEn = document.getElementById("langEn");
+    var btnTr = document.getElementById("langTr");
+    btnEn.classList.toggle("active", lang === "en");
+    btnTr.classList.toggle("active", lang === "tr");
+    btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    btnTr.setAttribute("aria-pressed", lang === "tr" ? "true" : "false");
+  }
+
+  document.getElementById("langEn").addEventListener("click", function () { setLang("en"); });
+  document.getElementById("langTr").addEventListener("click", function () { setLang("tr"); });
+
+  // Default language is English.
+  setLang("en");
+</script>
+
+</body>
+</html>
